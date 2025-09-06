@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparação de Planos - Premium vs Super Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .plan-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .plan-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .premium .plan-title {
+            color: #4a90e2;
+        }
+
+        .super-premium .plan-title {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .premium .badge {
+            background: linear-gradient(135deg, #4a90e2, #5ca0f2);
+            color: white;
+        }
+
+        .super-premium .badge {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .features {
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .auth-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .auth-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4a90e2;
+        }
+
+        .super-premium .auth-number {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tools-section {
+            margin-top: 20px;
+        }
+
+        .tools-title {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tools-count {
+            background: #e0e0e0;
+            color: #666;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #fafafa;
+            border-radius: 10px;
+        }
+
+        .tool-item {
+            padding: 8px 12px;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border: 1px solid #e0e0e0;
+            transition: all 0.2s ease;
+        }
+
+        .tool-item:hover {
+            background: #f0f7ff;
+            border-color: #4a90e2;
+            transform: translateX(3px);
+        }
+
+        .exclusive-tag {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .comparison-summary {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* Scrollbar personalizada */
+        .tools-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .tools-grid::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .tools-grid::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .tools-grid::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        @media (max-width: 768px) {
+            .plans-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .plan-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Comparação de Planos</h1>
+            <p>Escolha o plano ideal para suas necessidades</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 Buscar ferramenta específica...">
+        </div>
+
+        <div class="plans-container">
+            <!-- Plano Premium -->
+            <div class="plan-card premium">
+                <div class="plan-header">
+                    <h2 class="plan-title">ACESSO PREMIUM</h2>
+                    <span class="badge">PLANO ESSENCIAL</span>
+                </div>
+
+                <div class="auth-info">
+                    <div class="auth-number">1x</div>
+                    <div>AUTENTICAÇÃO POR DIA</div>
+                </div>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <span class="feature-icon">✅</span>
+                        <span>Acesso a ferramentas essenciais</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✅</span>
+                        <span>Suporte em horário comercial</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✅</span>
+                        <span>1 dispositivo por vez</span>
+                    </div>
+                </div>
+
+                <div class="tools-section">
+                    <h3 class="tools-title">
+                        📍 Ferramentas Disponíveis
+                        <span class="tools-count" id="premiumCount">0</span>
+                    </h3>
+                    <div class="tools-grid" id="premiumTools"></div>
+                </div>
+            </div>
+
+            <!-- Plano Super Premium -->
+            <div class="plan-card super-premium">
+                <div class="plan-header">
+                    <h2 class="plan-title">ACESSO SUPER PREMIUM +</h2>
+                    <span class="badge">PLANO COMPLETO</span>
+                </div>
+
+                <div class="auth-info">
+                    <div class="auth-number">3x</div>
+                    <div>AUTENTICAÇÕES POR DIA</div>
+                    <small style="color: #666; margin-top: 5px; display: block;">(Casa, Trabalho, etc)</small>
+                </div>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <span class="feature-icon">⭐</span>
+                        <span>Todas as ferramentas Premium</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⭐</span>
+                        <span>Ferramentas exclusivas adicionais</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⭐</span>
+                        <span>Suporte fora do horário comercial</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⭐</span>
+                        <span>3 dispositivos simultâneos</span>
+                    </div>
+                </div>
+
+                <div class="tools-section">
+                    <h3 class="tools-title">
+                        📍 Ferramentas Disponíveis
+                        <span class="tools-count" id="superPremiumCount">0</span>
+                    </h3>
+                    <div class="tools-grid" id="superPremiumTools"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-summary">
+            <h2 class="summary-title">📈 Resumo Comparativo</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Total de Ferramentas Premium</div>
+                    <div class="summary-value" id="totalPremium">0</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Total de Ferramentas Super Premium</div>
+                    <div class="summary-value" id="totalSuperPremium">0</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Ferramentas Exclusivas Super Premium</div>
+                    <div class="summary-value" style="color: #f5576c;" id="exclusiveTools">0</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Autenticações Adicionais</div>
+                    <div class="summary-value" style="color: #4a90e2;">+200%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ferramentas do Plano Premium
+        const premiumTools = [
+            'HAILUO (ULTRA)',
+            'SORA (PLUS E PRO)',
+            'HEYGEN (TEAM)',
+            'LEONARDO (MAESTRO)',
+            'ADSPARO',
+            'GAMMA APP',
+            'CAPCUT PRO',
+            'CANVA PRO',
+            'CHATGPT (PLUS)',
+            'FREEPIK (PREMIUM+)',
+            'DREAMFACE',
+            'YOU.COM',
+            'GROK',
+            'PLACE IT',
+            'IDEOGRAM (PLUS)',
+            'VECTORIZER',
+            'FISH AUDIO',
+            'SHOPLUS (TIKTOK SHOP)',
+            'SEM RUSH',
+            'UBERSUGGEST',
+            'SEO SITE CHECKUP',
+            'KEYWORD REVEALER',
+            'MOZ PRO',
+            'SPYFU',
+            'SERPSTAT',
+            'ENVATO ELEMENTS',
+            'VISTACREATE',
+            'WORDHERO',
+            'FRASE IO',
+            'GRAMMARLY',
+            'QUILLBOT',
+            'WORDAI',
+            'PICSART',
+            'WRITERZEN',
+            'LINGUIX',
+            'WORDTUNE',
+            'STORYBASE',
+            'SMODIN',
+            'LONGTAILPRO',
+            'KEYWORD TOOL',
+            'GROWTHBAR',
+            'SEOPTIMER',
+            'AHREFS',
+            'A.I SONG GENERATOR',
+            'ADWORLD PRIME',
+            'AIEASE',
+            'ARTSMART',
+            'BK REVIEWS',
+            'BOOLV.VIDEO',
+            'CAPTIONS',
+            'CLAUDE (PRO)',
+            'CLIPFLY',
+            'CLICOPY',
+            'CODE QUICK',
+            'PUXADOR DE DADOS (CPF, TELEFONE, EMAIL)',
+            'COPY GENERATOR',
+            'CRAMLY.AI',
+            'CURSOS DANKICODE',
+            'DESIGNI',
+            'DESIGNRR (EBOOK)',
+            'DIGEN AI',
+            'DZINE.AI',
+            'EPIDEMIC SOUND',
+            'FLATICON',
+            'GEMINI ADVANCED',
+            'GURUKILLER',
+            'INNER.AI',
+            'KALODATA (BRA)',
+            'LUMALABS',
+            'MIDJOURNEY (IMAGEM)',
+            'MOTION ELEMENTS',
+            'STUDIOS MONKEY',
+            'PACK TOOLZBUY',
+            'PERPLEXITY (PRO)',
+            'PICLUMEN PRO',
+            'PIXLR.AI',
+            'PRODUTOS SECRETOS',
+            'RENDERFOREST',
+            'SCRIBD',
+            'SPY FUNNELS',
+            'STORYBLOCKS',
+            'SUBMAGIC (PODCAST)',
+            'SUPER IPTV (SÉRIES & FILMES)',
+            'TURBOSCRIBE',
+            'UNSPLASH',
+            'VECTEEZY',
+            'VIDEOGEN',
+            'VIDIQ',
+            'VIDTAO',
+            'VIDU.AI',
+            'ZDM PRIME (CURSOS)',
+            'PODCASTLE',
+            'ADOBE EXPRESS',
+            'PHRASLY AI',
+            '123RF',
+            'IMGKITS',
+            'ICON8',
+            'CRAFTLY AI',
+            'OCOYA',
+            'PIXELIED',
+            'SHUTTERSTOCK',
+            'GPL THEME',
+            'JASPER',
+            'NICHESS',
+            'JUSTDONE',
+            'NETFLIX',
+            'PRIME VIDEO',
+            'CLOSERS COPY',
+            'LOVEPIK',
+            'UNBOUNCE',
+            'RYTR',
+            'SLIDEBEAN',
+            'SNAPIED',
+            'CRELLO',
+            'SKILLSHARE',
+            'LYNDA COM',
+            'EVERAND',
+            'SLIDESHARE',
+            'WORD AI',
+            'SPIN REWRITER',
+            'PRO WRITING AI',
+            'CREAITOR AI',
+            'SMART COPY',
+            'STORY BASE',
+            'SPAMZILLA',
+            'SEOBILITY',
+            'VIRAL LAUNCH',
+            'SELL THE TREND',
+            'BACKLINK REPOSITORY',
+            'TUBERANKER',
+            'INDEXIFICATION',
+            'SEO TESTER ONLINE',
+            'SE RANKING',
+            'SEARCH ATLAS',
+            'MAJESTIC',
+            'MANGOOLS',
+            'SIMILAR WEB',
+            'WRITER ZEN',
+            'KEYWORD',
+            'SEMSCOOP',
+            'ANSWER THE PUBLIC',
+            'UBER SUGGEST',
+            'AI DETECTOR',
+            'AI HUMANIZER',
+            'SEO TOOLS'
+        ];
+
+        // Ferramentas do Plano Super Premium (todas as Premium + exclusivas)
+        const superPremiumExclusiveTools = [
+            'HAILUO (MAX)', // upgrade do ULTRA
+            'CHATGPT (PRO)', // upgrade do PLUS
+            'IDEOGRAM (PRO)', // upgrade do PLUS
+            'CLAUDE (MAX)', // upgrade do PRO
+            'KALODATA (EUA)', // expansão
+            'KALODATA (ALE)', // expansão
+            'MIDJOURNEY (VIDEO)', // expansão
+            'PERPLEXITY (MAX)', // upgrade do PRO
+            'HELIUM 10',
+            'QUETEXT',
+            'HIGGSFIELD',
+            'REMINI',
+            'CREATIFY (MELHOR QUE INVIDEO)',
+            'RUNWAY',
+            'PERSO AI (DUBLAGEM)',
+            'GRAPHICSTOCK',
+            'AUDIOBLOCK',
+            'VIDEOBLOCK',
+            'COGNITIVESEO',
+            'WOORANK',
+            'REGISTERCOMPASS',
+            'KEYWORDRELEAVER',
+            'CBEGINE',
+            'PICKMONKEY',
+            'LUCIDCHART',
+            'PIKTOCHART',
+            'INSTANTLINK INDXER',
+            'VIRALLUNCH',
+            'SALEHOO',
+            'ZIKANALYTICS',
+            'MERCHANTWORD',
+            'ECOMHUNT',
+            'STENCIL',
+            'CRUNCHYROLL',
+            'LYNDA',
+            'BUZZSTREAM',
+            'DEEPBRID',
+            'RAVENSEO',
+            'PEXDA',
+            'KEYWORDKEG',
+            'NINJAOUTREACH',
+            'MERCH INFORMER',
+            'COPYSCAPE',
+            'AMZTRACKER',
+            'AMZ.ONE',
+            'SERPSTASH',
+            'TEAMTREEHOUSE',
+            'CRAZY EGG',
+            'WORDTRACKER',
+            'ISPIONAGE',
+            'ANIMOTO',
+            'UDEMY',
+            'THEOPTIMIZER',
+            'BUZZSUMO',
+            'PNGTREE',
+            'SPINREWRITER',
+            'SELLTHETREND',
+            'WEBCEO',
+            'INVIDEO',
+            'JUNGLE SCOUT',
+            'TUTSPLUS',
+            'PICTORY',
+            'PIZAP',
+            'FRASE_IO',
+            'WRITERSONIC',
+            'ONE HOUR INDEXING',
+            'LONGSHORT AI',
+            'LUMEN5',
+            'CLOSERCOPY',
+            'LSIGRAPH',
+            'TOPICMOJO',
+            'TYPLI AI',
+            'KEEPA',
+            'DOMCOP',
+            'COPYMATIC',
+            'COPYGENIUS',
+            'LOVO AI',
+            'PROWRITINGAID',
+            'RANKDSEO',
+            'ADVERTSUITE',
+            'ANIMATRON',
+            'TEXTA AI',
+            'NICHE CRAPER',
+            'DOODLY',
+            'BLASTERONLINE',
+            'AICONTENTLABS',
+            'STEVEN AI',
+            'LINKSINDEXER',
+            'VIMEO',
+            'SEOSCOUT',
+            'LEX PAGE',
+            'MARMALEAD',
+            'DREAMART',
+            'WAVE VIDEO',
+            'HYPERWRITE',
+            'BRAMEWORK',
+            'JENNI AI',
+            'HELLOSCRIBE',
+            'MOTION ARRAY',
+            'INKFORALL',
+            'PIPIO IO',
+            'PEPPERCONTENT',
+            'KATTEB AI',
+            'GROWTHBARSEO',
+            'NEURONWRITER',
+            'WRITECREAM',
+            'RELAYTHAT',
+            'PIKBEST',
+            'COURSERA',
+            'POWTOON',
+            'MURFAI',
+            'PLUGIN WORDPRESS',
+            'HIX AI',
+            'ORIGINALITY AI',
+            'WRITEHUMAN AI',
+            'HUMANPAL IO',
+            'TEXTMETRICS',
+            'CHEGG',
+            'SURGEGRAPH',
+            'SCALENUT AI',
+            'PRETTYMERCH',
+            'BOOKBOLT',
+            'GPTZERO',
+            'ZONGURU',
+            'GLORIFY',
+            'RELUME',
+            'FLEXCLIP',
+            'TOONS AI',
+            'SWITCHY',
+            'BLINKIST',
+            'SUPERMACHINE ART',
+            'SCREPY',
+            'SIMPLIFIED',
+            'LABRIKA',
+            'VIZARD',
+            'MONICA IM',
+            'DEEPL',
+            'FOTOR',
+            'WRITEFULL',
+            'REWORD',
+            'PLURALSIGHT',
+            'SNACKEET',
+            'RESEMBLE',
+            'PINGENERATOR',
+            'LEXICA ART',
+            'TURNITIN',
+            'LEADPAL',
+            'KATALIST',
+            'CODEACADEMY',
+            'PREZI',
+            'COPYSPACE AI',
+            'EDITGPT',
+            'ABACUS',
+            'SHORTFORM',
+            'POPAI',
+            'UIZARD',
+            'ALGOPIX',
+            'CODA AI',
+            'MIRO',
+            'CHARACTER AI',
+            'BYPASSGPT',
+            'FOMOCLIPS',
+            'BEAUTIFUL',
+            'RIVALFLOW',
+            'CRUNCHBASE',
+            'MACHINED AI',
+            'SELLERASSISTANT',
+            'CLICKDESIGNS',
+            'MINVO PRO',
+            'COPILOT',
+            'PIXTELLER',
+            'HARPA AI',
+            'ONE AI',
+            'GORAILS',
+            'APPSBUILDER PRO',
+            'REVOICER APP',
+            'VOICEMAKER',
+            'MESHY',
+            'SCITE AI',
+            'IASK AI',
+            'SYNTHESIA',
+            'VIDTOONS',
+            'LALALS',
+            'STEALTHGPT',
+            'ARTISTLY',
+            'GENSPARK AI',
+            'COLINKRI',
+            'SEOZOOM',
+            'AMZSCOUT',
+            'ZONBASE',
+            'ALURA',
+            'WINCHER',
+            'SISTRIX',
+            'ACADEMUN',
+            'CHATBOTAPP',
+            'IMGUPSCALER',
+            'EHUNT AI',
+            'ALSOASKED',
+            'PEEKSTA',
+            'SERPWATCH',
+            'STACKSKILLS',
+            'TAPLIO',
+            'STOCKIMG AI',
+            'CREATTIE',
+            'AIRBRUSH AI',
+            'ZEBRACAT AI',
+            'PAPERPAL',
+            'VEED IO',
+            'GENCRAFT',
+            'HALOSCAN',
+            'BITEABLE',
+            'DINORANK',
+            'COPYLEAKS',
+            'BLACKBOX',
+            'SPEECHI',
+            'VIRALYTIC',
+            'GETHOOKD',
+            'MEDIAMODIFIER',
+            'FIGMA',
+            'DENOTE',
+            'TRINT',
+            'BABBILY',
+            'FASTMOSS',
+            'JOBSCAN',
+            'READABLE',
+            'BOOKMATE',
+            'VEO 3 ILIMITADO',
+            'KLING AI',
+            'WAN 2.2',
+            'NANOBANANA',
+            'SUNO AI'
+        ];
+
+        // Combinar todas as ferramentas para o Super Premium
+        const superPremiumTools = [...new Set([...premiumTools, ...superPremiumExclusiveTools])];
+
+        // Encontrar ferramentas exclusivas do Super Premium
+        const exclusiveToSuperPremium = superPremiumExclusiveTools;
+
+        // Função para renderizar ferramentas
+        function renderTools() {
+            const premiumContainer = document.getElementById('premiumTools');
+            const superPremiumContainer = document.getElementById('superPremiumTools');
+
+            // Renderizar ferramentas Premium
+            premiumTools.forEach(tool => {
+                const div = document.createElement('div');
+                div.className = 'tool-item';
+                div.textContent = tool;
+                div.dataset.tool = tool.toLowerCase();
+                premiumContainer.appendChild(div);
+            });
+
+            // Renderizar ferramentas Super Premium
+            superPremiumTools.forEach(tool => {
+                const div = document.createElement('div');
+                div.className = 'tool-item';
+                div.innerHTML = tool;
+                
+                // Marcar ferramentas exclusivas
+                if (exclusiveToSuperPremium.includes(tool)) {
+                    div.innerHTML += '<span class="exclusive-tag">EXCLUSIVO</span>';
+                }
+                
+                div.dataset.tool = tool.toLowerCase();
+                superPremiumContainer.appendChild(div);
+            });
+
+            // Atualizar contadores
+            document.getElementById('premiumCount').textContent = premiumTools.length;
+            document.getElementById('superPremiumCount').textContent = superPremiumTools.length;
+            document.getElementById('totalPremium').textContent = premiumTools.length;
+            document.getElementById('totalSuperPremium').textContent = superPremiumTools.length;
+            document.getElementById('exclusiveTools').textContent = exclusiveToSuperPremium.length;
+        }
+
+        // Função de busca
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const allTools = document.querySelectorAll('.tool-item');
+                
+                allTools.forEach(tool => {
+                    const toolName = tool.dataset.tool;
+                    if (toolName.includes(searchTerm)) {
+                        tool.style.display = 'block';
+                        if (searchTerm.length > 0) {
+                            // Destacar o termo buscado
+                            const regex = new RegExp(`(${searchTerm})`, 'gi');
+                            const originalText = tool.textContent.replace(' EXCLUSIVO', '');
+                            const highlightedText = originalText.replace(regex, '<span class="highlight">$1</span>');
+                            tool.innerHTML = highlightedText;
+                            
+                            // Re-adicionar tag exclusivo se necessário
+                            if (exclusiveToSuperPremium.some(t => t.toLowerCase() === toolName)) {
+                                tool.innerHTML += '<span class="exclusive-tag">EXCLUSIVO</span>';
+                            }
+                        }
+                    } else {
+                        tool.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTools();
+            setupSearch();
+        });
+    </script>
+</body>
+</html>
